@@ -3629,3 +3629,24 @@ section .sec-lead {
 @media (max-width: 1100px) and (min-width: 901px) {
   .mat-cards { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Drejebog: knapperne står under hinanden, fase 0-knappen i mørkeblå */
+.drejebog-actions {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.drejebog-download-btn--fase0 {
+  background: #0C2752;
+}
+.drejebog-download-btn--fase0:hover {
+  background: #E6883B;
+}
+.drejebog-actions .drejebog-templates-link {
+  margin-top: 6px;
+  align-self: flex-start;
+}
+@media (max-width: 560px) {
+  .drejebog-actions { display: flex; }
+}
