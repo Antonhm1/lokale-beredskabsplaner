@@ -3011,7 +3011,7 @@ section .sec-lead {
 
 .mat-cards {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
@@ -3583,4 +3583,29 @@ section .sec-lead {
 .mat-link-ext { flex-shrink: 0; margin-top: 2px; color: #E6883B; }
 @media (max-width: 700px) {
   .mat-links { grid-template-columns: 1fr; }
+}
+
+/* Skabeloner i Materialer */
+.mat-skabeloner { margin: 24px 0; }
+.mat-skabeloner .skabelon-card {
+  background: #fff;
+  border: 1px solid #eadfd2;
+  border-radius: 8px;
+}
+.mat-skabeloner .skabelon-card h3 {
+  font-size: 1.25rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #0C2752;
+  margin: 0 0 12px;
+}
+.mat-skabeloner .drejebog-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.mat-skabeloner .skabelon-note a,
+#skabeloner .mat-panel-intro a { color: #0C2752; font-weight: 700; }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .mat-cards { grid-template-columns: repeat(2, 1fr); }
 }

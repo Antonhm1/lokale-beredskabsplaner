@@ -27,9 +27,7 @@
     '<nav>' +
       '<a href="' + prefix + 'index.html"' + a(isIndex) + '>Hjem</a>' +
       '<a href="' + prefix + 'index.html#beredskabsplaner"' + a(isPlan) + '>Planer</a>' +
-      '<a href="' + prefix + 'skabeloner.html"' + a(isSkabeloner) + '>Skabeloner</a>' +
-      '<a href="' + prefix + 'index.html#videoer"' + a(isVideo) + '>Videoer</a>' +
-      '<a href="' + prefix + 'links.html"' + a(isLinks) + '>Links</a>' +
+      '<a href="' + prefix + 'index.html#materialer"' + a(isSkabeloner || isLinks || isVideo) + '>Materialer</a>' +
       '<a href="' + prefix + 'index.html#om">Om</a>' +
       '<a href="' + prefix + 'kontakt.html"' + a(isKontakt) + '>Kontakt</a>' +
     '</nav>';
