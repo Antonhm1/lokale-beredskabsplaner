@@ -50,53 +50,27 @@
 
   if (!isIndex) return;
 
-  // Scroll-driven active state on index.html
   var navLinks = Array.from(headerEl.querySelectorAll('nav a'));
-  var sectionIds = ['beredskabsplaner', 'videoer', 'om'];
 
+  // Markér menupunktet for et anker; findes der intet punkt til ankeret, er det "Hjem"
   function setActive(hash) {
-    navLinks.forEach(function (link) {
-      var href = link.getAttribute('href');
-      var match = hash ? href === 'index.html' + hash : href === 'index.html';
-      link.classList.toggle('active', match);
-    });
+    var target = navLinks.filter(function (link) {
+      return hash && link.getAttribute('href') === 'index.html' + hash;
+    })[0] || navLinks[0];
+    navLinks.forEach(function (link) { link.classList.toggle('active', link === target); });
   }
 
   setActive(window.location.hash);
 
+  // Menupunktet skifter kun, når man klikker – aldrig mens man scroller
   window.addEventListener('hashchange', function () {
     setActive(window.location.hash);
   });
-
-  function setupObserver() {
-    var visible = new Set();
-
-    var observer = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          visible.add(entry.target.id);
-        } else {
-          visible.delete(entry.target.id);
-        }
-      });
-      var activeId = null;
-      for (var i = 0; i < sectionIds.length; i++) {
-        if (visible.has(sectionIds[i])) { activeId = sectionIds[i]; break; }
-      }
-      setActive(activeId ? '#' + activeId : '');
-    }, { rootMargin: '-15% 0px -60% 0px', threshold: 0 });
-
-    sectionIds.forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) observer.observe(el);
+  navLinks.forEach(function (link) {
+    var href = link.getAttribute('href');
+    if (href.indexOf('index.html') !== 0) return;
+    link.addEventListener('click', function () {
+      setActive(href.slice('index.html'.length));
     });
-  }
-
-  if ('IntersectionObserver' in window) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', setupObserver);
-    } else {
-      setupObserver();
-    }
-  }
+  });
 })();

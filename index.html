@@ -183,7 +183,20 @@
     <div class="plans-map">
       <div id="denmark-map"></div>
     </div>
-    <div class="xlist plans-list">
+    <div class="plan-detail" id="plan-detail" hidden>
+      <div class="plan-detail-head">
+        <h3 class="plan-detail-title"></h3>
+        <button type="button" class="plan-detail-close" aria-label="Luk planen">Luk &times;</button>
+      </div>
+      <div class="plan-detail-slot"></div>
+    </div>
+    <div class="plans-side">
+    <button type="button" class="plans-toggle" aria-expanded="false" aria-controls="plans-list">
+      <span class="plans-toggle-label">Lokale beredskabsplaner</span>
+      <span class="plans-toggle-hint">Vis alle</span>
+      <svg class="icon plans-toggle-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="xlist plans-list" id="plans-list">
       <h3 class="xlist-region" data-edit>Fyn</h3>
       <details class="xlist-row" id="plan-rudme">
         <summary>
@@ -534,21 +547,15 @@
       </details>
     </div>
     </div>
-    <div class="plan-detail" id="plan-detail" hidden>
-      <div class="plan-detail-head">
-        <h3 class="plan-detail-title"></h3>
-        <button type="button" class="plan-detail-close" aria-label="Luk planen">Luk &times;</button>
-      </div>
-      <div class="plan-detail-slot"></div>
     </div>
    </div>
   </section>
 
   <section class="video-section materialer-section" id="materialer">
    <div class="video-section-inner">
-    <p class="sec-kicker" data-edit>Videoer, vejledninger og slides</p>
+    <p class="sec-kicker" data-edit>Videoer, vejledninger, slides og TV</p>
     <h2 class="sec-title" data-edit>Materialer</h2>
-    <p class="sec-lead" data-edit>Her finder du oplæg fra inspirationsmødet, myndighedernes officielle vejledninger og præsentationerne fra arbejdsmøderne. Klik for at folde ud.</p>
+    <p class="sec-lead" data-edit>Her finder du oplæg fra inspirationsmødet, vejledninger fra myndigheder og organisationer, præsentationerne fra arbejdsmøderne og TV-indslag om lokalt beredskab. Klik for at folde ud.</p>
 
     <div class="mat-cards">
         <button class="mat-card" type="button" aria-expanded="false" aria-controls="videoer">
@@ -562,8 +569,8 @@
         <button class="mat-card" type="button" aria-expanded="false" aria-controls="vejledning">
           <span class="mat-card-icon"><svg class="icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
           <span class="mat-card-text">
-            <strong>Vejledning fra myndighederne</strong>
-            <span>Styrelsen for Samfundssikkerhed</span>
+            <strong>Vejledninger</strong>
+            <span>Myndigheder og materialer</span>
           </span>
           <svg class="icon mat-chevron" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -572,6 +579,14 @@
           <span class="mat-card-text">
             <strong>Slides fra arbejdsmøderne</strong>
             <span>Jylland, Fyn og Sjælland · juni 2026</span>
+          </span>
+          <svg class="icon mat-chevron" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="mat-card" type="button" aria-expanded="false" aria-controls="tv">
+          <span class="mat-card-icon"><svg class="icon" viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></span>
+          <span class="mat-card-text">
+            <strong>TV-indslag</strong>
+            <span>Lokalt beredskab i medierne</span>
           </span>
           <svg class="icon mat-chevron" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -999,6 +1014,65 @@
           </div>
         </a>
       </div>
+
+      <h3 class="mat-links-title" data-edit>Materialer og vejledninger</h3>
+      <ul class="mat-links">
+        <li><a href="https://www.folkogsikkerhed.dk/" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>Hvad nu hvis?</strong><span data-edit>Beredskabsfolderen fra Folk &amp; Sikkerhed</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://www.folkogsikkerhed.dk/" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>Sådan støtter du dit barn i en krisetid</strong><span data-edit>Krisefolderen fra Folk &amp; Sikkerhed</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://www.folkogsikkerhed.dk/" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>Beredskabskortspillet</strong><span data-edit>Kortspil til at styrke dit nabo-beredskab, fra Folk &amp; Sikkerhed</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://frivilligberedskabsplan.dk/" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>Frivillig Beredskabsplan</strong><span data-edit>Skabeloner og guides</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://samsik.dk/lokalt-beredskab/" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>SAMSIK: Lokalt beredskab</strong><span data-edit>Vejledning til lokale fællesskaber</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://borgerberedskabet.dk/nu/" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>BorgerBeredskabet</strong><span data-edit>Gratis workshops, kurser og vejledning til boligforeninger, grundejerforeninger og lokalsamfund, fra Beredskabsforbundet og Forenet Kredit</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://www.dr.dk/om-dr/nyheder/beredskab" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>DR: Beredskab</strong><span data-edit>Sådan sender DR i en krise og videregiver myndighedernes beredskabsmeddelelser, selv hvis strøm og internet er nede</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+      </ul>
+
+    </div>
+
+    <div class="mat-panel" id="tv" hidden>
+      <p class="mat-panel-intro" data-edit>Lokale beredskabsplaner har fået opmærksomhed i både landsdækkende og lokale medier. Her er et udvalg af indslagene.</p>
+      <ul class="mat-links">
+        <li><a href="https://www.tv2bornholm.dk/bornholm/lokale-kraefter-vil-sikre-naboens-overlevelse-i-krisetilfaelde-f14fb" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>TV 2 Bornholm</strong><span data-edit>Lokale kræfter vil sikre naboens overlevelse i krisetilfælde</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://www.youtube.com/watch?v=xAj6k-e1U-M" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>Rudme Lokalt Beredskab (YouTube)</strong><span data-edit>Indslag om Rudmes lokale beredskab</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://www.dr.dk/nyheder/indland/i-denne-skal-alle-vaere-klar-til-de-kriser-som-ingen-haaber-kommer" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>DR Nyheder</strong><span data-edit>Hals forbereder sig på at klare 7 døgn</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://nyheder.tv2.dk/samfund/2026-06-16-forenings-prepping-plan-traekker-opmaerksomhed" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>TV 2</strong><span data-edit>Grundejerforeningen Vejlby Fed i Aarhus har lavet en detaljeret beredskabsplan</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+        <li><a href="https://www.facebook.com/watch/?v=1645369986984273" target="_blank" rel="noopener noreferrer">
+          <span class="mat-link-text"><strong data-edit>TV2 Nord (Facebook)</strong><span data-edit>Lokalt beredskab i Aabybro</span></span>
+          <svg class="icon mat-link-ext" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a></li>
+      </ul>
     </div>
 
     <div class="mat-panel" id="slides" hidden>
@@ -1122,6 +1196,7 @@
         var body = row.querySelector('.xlist-body');
         if (!body) return;
         current = row;
+        row.open = false;
         row.classList.add('is-active');
         detailTitle.textContent = row.querySelector('.xlist-title').textContent;
         detailSlot.appendChild(body);
@@ -1131,7 +1206,10 @@
 
       planRows.forEach(function (row) {
         row.querySelector('summary').addEventListener('click', function (e) {
-          if (!wide.matches) return;            // mobil: almindelig udfoldning
+          if (!wide.matches) {                  // mobil: almindelig udfoldning i listen
+            if (current === row) returnBody();
+            return;
+          }
           if (e.target.closest('[contenteditable]')) return;
           e.preventDefault();
           if (current === row) { returnBody(); return; }
@@ -1144,6 +1222,16 @@
         returnBody();
         if (row) row.querySelector('summary').focus();
       });
+      // Mobil: hele listen ligger sammenklappet under én bjælke
+      var plansSide = document.querySelector('.plans-side');
+      var plansToggle = plansSide.querySelector('.plans-toggle');
+      var toggleHint = plansToggle.querySelector('.plans-toggle-hint');
+      plansToggle.addEventListener('click', function () {
+        var open = plansSide.classList.toggle('is-open');
+        plansToggle.setAttribute('aria-expanded', String(open));
+        toggleHint.textContent = open ? "Skjul" : "Vis alle";
+      });
+
       wide.addEventListener('change', function () {
         returnBody();
         planRows.forEach(function (r) { r.open = false; });
@@ -1152,7 +1240,7 @@
       window.openRow = function (id, scroll) {
         var row = document.getElementById(id);
         if (!row || row.tagName !== 'DETAILS') return;
-        if (wide.matches && row.closest('.plans-list')) {
+        if (row.closest('.plans-list')) {     // én plan ad gangen under kortet
           showInDetail(row);
           if (scroll) detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
           return;
@@ -1200,7 +1288,9 @@
       center: [56.15, 10.6],
       zoom: 7,
       zoomSnap: 0.25,
-      scrollWheelZoom: false
+      scrollWheelZoom: false,
+      // Touch: én finger scroller siden (ikke kortet); zoom med to fingre eller knapperne
+      dragging: !window.matchMedia('(hover: none)').matches
     });
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -1296,41 +1386,15 @@
     ];
 
     // Zoom så alle lokalsamfund fylder kortet
+    var smallScreen = window.matchMedia('(max-width: 640px)').matches;
     map.fitBounds(villages.map(function (v) { return [v.lat, v.lng]; }), { padding: [40, 40] });
+    if (smallScreen) map.setZoom(map.getZoom() - 0.5);   // mobil: lidt mere luft om Danmark
 
     // Prikker på kortet og rækker i listen fremhæver hinanden
     var NORMAL = { radius: 11, fillColor: '#E6883B', color: '#0C2752', weight: 2.5 };
     var HIGHLIGHT = { radius: 13, fillColor: '#0C2752', color: '#fff', weight: 3 };
     var markers = {};
     var touch = window.matchMedia('(hover: none)');
-    var picked = null;
-
-    // Mobil: lille bjælke under kortet med den valgte by (genereres her, så den ikke er redigerbar)
-    var pickBar = document.createElement('div');
-    pickBar.className = 'map-pick';
-    pickBar.hidden = true;
-    pickBar.innerHTML = '<span class="map-pick-name"></span><button type="button" class="map-pick-btn">Se planen &darr;</button>';
-    document.getElementById('denmark-map').insertAdjacentElement('afterend', pickBar);
-    var pickName = pickBar.querySelector('.map-pick-name');
-
-    function pick(id) {
-      if (picked && picked !== id) rowFor(picked).classList.remove('is-picked');
-      picked = id;
-      var row = rowFor(id);
-      row.classList.add('is-picked');
-      pickName.textContent = row.querySelector('.xlist-title').textContent;
-      pickBar.hidden = false;
-    }
-    function openPicked() {
-      if (!picked) return;
-      var id = picked;
-      rowFor(id).classList.remove('is-picked');
-      picked = null;
-      pickBar.hidden = true;
-      history.replaceState(null, '', '#' + id);
-      window.openRow(id, true);
-    }
-    pickBar.querySelector('.map-pick-btn').addEventListener('click', openPicked);
 
     function rowFor(id) { return document.getElementById(id); }
 
@@ -1338,7 +1402,7 @@
       var m = markers[id], row = rowFor(id);
       if (!m || !row) return;
       var on = row.classList.contains('is-hover') || row.classList.contains('is-active') ||
-               row.classList.contains('is-focus') || row.classList.contains('is-picked') || row.open;
+               row.classList.contains('is-focus') || row.open;
       m.setStyle(on ? HIGHLIGHT : NORMAL);
       m.setRadius(on ? HIGHLIGHT.radius : NORMAL.radius);
       if (on) m.bringToFront();
@@ -1362,18 +1426,16 @@
 
       marker.on('click', function() {
         if (row) row.classList.remove('is-hover');
-        // Touch: første tryk vælger byen, andet tryk (eller knappen) åbner planen
-        if (touch.matches && picked !== v.target) { pick(v.target); return; }
-        if (touch.matches) { openPicked(); return; }
         history.replaceState(null, '', '#' + v.target);
         window.openRow(v.target, true);
       });
 
       if (!row) return;
       var summary = row.querySelector('summary');
-      summary.addEventListener('mouseenter', function () { row.classList.add('is-hover'); });
-      summary.addEventListener('mouseleave', function () { row.classList.remove('is-hover'); });
-      summary.addEventListener('focus', function () { row.classList.add('is-focus'); });
+      // Kun rigtig mus – touch sender "enter" uden "leave", så rækken ville hænge fast
+      summary.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') row.classList.add('is-hover'); });
+      summary.addEventListener('pointerleave', function () { row.classList.remove('is-hover'); });
+      summary.addEventListener('focus', function () { if (summary.matches(':focus-visible')) row.classList.add('is-focus'); });
       summary.addEventListener('blur', function () { row.classList.remove('is-focus'); });
 
       // Hold prikken opdateret, når rækken fremhæves, vælges eller foldes ud (også på mobil)
