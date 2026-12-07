@@ -149,7 +149,13 @@
   // Klik i en redigerbar tekst inde i et link må ikke skifte side
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-edit]');
-    if (el && (el.tagName === 'A' || el.closest('a'))) e.preventDefault();
+    if (el && (el.tagName === 'A' || el.closest('a') || el.closest('summary'))) e.preventDefault();
+  }, true);
+
+  // Mellemrum i en redigerbar tekst i en <summary> må ikke folde rækken ud/sammen
+  document.addEventListener('keyup', function (e) {
+    var el = e.target.closest && e.target.closest('[data-edit]');
+    if (el && el.closest('summary') && e.key === ' ') e.preventDefault();
   }, true);
 
   window.addEventListener('beforeunload', function (e) {
