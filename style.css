@@ -3086,9 +3086,29 @@ section .sec-lead {
   transform: rotate(180deg);
 }
 
+/* Panelet står lige efter sin knap i HTML'en og fylder hele bredden;
+   "dense" lader de næste knapper blive i samme række som den åbnede knap */
+.mat-cards {
+  grid-auto-flow: row dense;
+}
+
 .mat-panel {
-  margin-top: 40px;
+  grid-column: 1 / -1;
+  margin: 8px 0 20px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #eadfd2;
+  border-top: 3px solid #0C2752;
+  border-radius: 8px;
   scroll-margin-top: 90px;
+}
+
+.mat-panel[hidden] {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mat-panel { padding: 20px 16px; margin: 0 0 8px; }
 }
 
 .mat-panel-intro {
