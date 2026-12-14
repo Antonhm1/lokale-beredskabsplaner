@@ -3650,3 +3650,239 @@ section .sec-lead {
 @media (max-width: 560px) {
   .drejebog-actions { display: flex; }
 }
+
+/* ── Afsluttende webinar (statusmøde) – sektion efter heroen ── */
+
+.video-embed video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.webinar-section {
+  background: #fbf6f0;
+  color: #0C2752;
+  border-bottom: 1px solid #eadfd2;
+  padding: 88px 40px;
+}
+
+.webinar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.webinar-head {
+  max-width: 760px;
+  margin-bottom: 40px;
+}
+
+.webinar-kicker {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #E6883B;
+  margin-bottom: 12px;
+}
+
+.webinar-section h2 {
+  font-size: 2.4rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: #0C2752;
+  margin-bottom: 18px;
+}
+
+.webinar-section h2:has(+ .webinar-sub) {
+  margin-bottom: 14px;
+}
+
+/* Datoen under overskriften: kort orange streg + små spatierede versaler */
+.webinar-sub {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #0C2752;
+  margin-bottom: 24px;
+}
+
+.webinar-sub::before {
+  content: "";
+  flex-shrink: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 2px;
+  background: #E6883B;
+}
+
+.webinar-lead {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: #444;
+}
+
+.webinar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.webinar-player {
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(12, 39, 82, 0.08), 0 24px 48px rgba(12, 39, 82, 0.18);
+}
+
+.webinar-player video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+.webinar-parts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  counter-reset: del;
+}
+
+.webinar-part {
+  counter-increment: del;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: #0C2752;
+  background: #fff;
+  border: 2px solid #eadfd2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.webinar-part::before {
+  content: counter(del);
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #E6883B;
+  color: #E6883B;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (hover: hover) {
+  .webinar-part:hover {
+    border-color: #E6883B;
+  }
+}
+
+.webinar-part:focus-visible {
+  outline: 2px solid #E6883B;
+  outline-offset: 2px;
+}
+
+.webinar-part.is-active {
+  background: #0C2752;
+  border-color: #0C2752;
+  color: #fff;
+}
+
+.webinar-part.is-active::before {
+  background: #E6883B;
+  color: #fff;
+}
+
+.webinar-part-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.webinar-part-text strong {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.webinar-part-text span {
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: #666;
+}
+
+.webinar-part.is-active .webinar-part-text span {
+  color: #b9c6dc;
+}
+
+.webinar-part-time {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  color: #666;
+}
+
+.webinar-part.is-active .webinar-part-time {
+  color: #fff;
+}
+
+.webinar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 36px;
+}
+
+.webinar-actions .drejebog-download-btn:hover {
+  background: #0C2752;
+}
+
+.webinar-more-link {
+  color: #0C2752;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .webinar-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .webinar-section {
+    padding: 56px 20px;
+  }
+  .webinar-section h2 {
+    font-size: 1.8rem;
+  }
+  .webinar-lead {
+    font-size: 1.05rem;
+  }
+  .webinar-sub {
+    font-size: 0.9rem;
+  }
+}
